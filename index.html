@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — AI-Powered Skill Exchange Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: MOBILE OTP LOGIN -->
+  <div id="login-screen" class="auth-wrapper">
+    <div class="card auth-card">
+      <h1 class="brand">SkillSwap</h1>
+      <p class="subtitle">Learn new skills by teaching what you know—no money needed.</p>
+
+      <form id="phone-form">
+        <label>Mobile Number (with Country Code)</label>
+        <input type="tel" id="phone-input" value="+91 9876543210" required />
+        <button type="submit" class="btn btn-primary full-width">Send OTP</button>
+      </form>
+
+      <form id="otp-form" class="hidden">
+        <label>Enter 6-Digit OTP (Use any 6 digits, e.g. 123456)</label>
+        <input type="text" id="otp-input" placeholder="123456" maxlength="6" required />
+        <button type="submit" class="btn btn-success full-width">Verify &amp; Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: PROFILE SETUP -->
+  <div id="onboarding-screen" class="auth-wrapper hidden">
+    <form id="profile-form" class="card auth-card">
+      <h2>Complete Your SkillSwap Profile</h2>
+      <p class="badge-bonus">You will receive 100 Free Skill Coins upon registration!</p>
+
+      <div class="row-2">
+        <div>
+          <label>Username</label>
+          <input type="text" id="reg-username" placeholder="arjun_dev" required />
+        </div>
+        <div>
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="Arjun Kumar" required />
+        </div>
+      </div>
+
+      <label>Short Bio</label>
+      <textarea id="reg-bio" rows="2" placeholder="Tell others about your skills and experience..." required></textarea>
+
+      <label>Profile Photo (Optional)</label>
+      <input type="file" id="reg-photo" accept="image/*" />
+
+      <div class="row-2">
+        <div>
+          <label>Skill You Can Teach</label>
+          <input type="text" id="reg-teach" placeholder="e.g., JavaScript" required />
+        </div>
+        <div>
+          <label>Experience Level</label>
+          <select id="reg-level">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate" selected>Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Skills You Want to Learn (comma separated)</label>
+      <input type="text" id="reg-learn" placeholder="e.g., CSS, Figma, Python" required />
+
+      <button type="submit" class="btn btn-primary full-width">Create Profile &amp; Claim 100 Coins</button>
+    </form>
+  </div>
+
+  <!-- SCREEN 3: MAIN WEBSITE -->
+  <div id="main-app" class="hidden">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-left">
+        <span class="brand">SkillSwap</span>
+        <button class="nav-link active" data-tab="explore">Explore Mentors</button>
+        <button class="nav-link" data-tab="dashboard">My Dashboard</button>
+      </div>
+      <div class="nav-right">
+        <span class="coin-pill">🪙 <span id="nav-coins">100</span> Coins</span>
+        <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- TAB 1: EXPLORE & AI RECOMMENDATIONS -->
+      <section id="tab-explore">
+        <div class="section-header">
+          <h2>✨ AI Recommendations for You</h2>
+          <p class="muted">Matched based on your learning interests, verified badges, and mentor ratings</p>
+        </div>
+        <div id="ai-recommendations" class="grid-3"></div>
+
+        <!-- SEARCH & FILTERS -->
+        <div class="filter-bar card">
+          <input type="text" id="filter-search" placeholder="Search skill (e.g., CSS, Python)..." />
+          <select id="filter-level">
+            <option value="All">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+          <select id="filter-rating">
+            <option value="0">Any Rating</option>
+            <option value="4.5">4.5+ Stars</option>
+            <option value="4.9">4.9+ Stars</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="filter-verified" /> Verified Only
+          </label>
+        </div>
+
+        <h2 class="mt-20">Browse All Mentors</h2>
+        <div id="all-mentors" class="grid-3"></div>
+      </section>
+
+      <!-- TAB 2: PERSONAL DASHBOARD -->
+      <section id="tab-dashboard" class="hidden">
+        <div class="dashboard-grid">
+          <!-- Left Column: Profile & Verification -->
+          <div>
+            <div class="card">
+              <div class="profile-top">
+                <img id="dash-avatar" src="" alt="Avatar" class="avatar hidden" />
+                <div id="dash-initials" class="avatar-placeholder">A</div>
+                <div>
+                  <h3 id="dash-name">User Name</h3>
+                  <p class="muted" id="dash-meta">@username • 0 Sessions</p>
+                </div>
+              </div>
+              <p id="dash-bio" class="bio-text"></p>
+
+              <button id="simulate-teach-btn" class="btn btn-success full-width mt-10">
+                + Simulate Teaching Session (+100 Coins)
+              </button>
+
+              <h4 class="section-label">Your Teaching Skills &amp; Verification</h4>
+              <div id="user-skills-list"></div>
+
+              <form id="add-skill-form" class="inline-form mt-10">
+                <input type="text" id="new-skill-name" placeholder="Add new skill..." required />
+                <select id="new-skill-level">
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+              </form>
+            </div>
+
+            <!-- AI Career Skill Suggestions -->
+            <div class="card ai-box mt-20">
+              <h4>✨ AI Suggested Skills for Your Career</h4>
+              <div id="ai-career-tags" class="tag-group mt-10"></div>
+            </div>
+          </div>
+
+          <!-- Middle Column: Session Requests & Management -->
+          <div class="card">
+            <h3>Sessions &amp; Requests</h3>
+            <p class="muted mb-10">Chat unlocks only after the mentor accepts your request.</p>
+            <div id="sessions-list"></div>
+          </div>
+
+          <!-- Right Column: Notifications -->
+          <div class="card">
+            <h3>🔔 Notifications</h3>
+            <div id="notifications-list" class="mt-10"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRIVATE CHAT & GOOGLE MEET -->
+      <section id="tab-chat" class="hidden">
+        <div class="card chat-container">
+          <div class="chat-header">
+            <div>
+              <h3 id="chat-title">Session Chat</h3>
+              <p class="muted" id="chat-subtitle">Mentor</p>
+            </div>
+            <button id="back-dashboard-btn" class="btn btn-outline btn-sm">Back to Dashboard</button>
+          </div>
+
+          <!-- Google Meet Link Section -->
+          <div class="meet-box">
+            <div id="meet-display">No Google Meet link shared yet.</div>
+            <div class="inline-form">
+              <input type="url" id="meet-input" placeholder="https://google.com..." />
+              <button id="save-meet-btn" class="btn btn-primary btn-sm">Share Meet Link</button>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <form id="chat-form" class="inline-form mt-10">
+            <input type="text" id="chat-input" placeholder="Discuss schedule or topics..." required />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: REQUEST SESSION -->
+  <div id="request-modal" class="modal hidden">
+    <div class="modal-content card">
+      <h3 id="req-modal-title">Request Session</h3>
+      <p class="muted">Cost: 100 Skill Coins (Transferred only after session completion)</p>
+      <form id="request-form" class="mt-10">
+        <label>Preferred Learning Time</label>
+        <input type="text" id="req-time" placeholder="e.g., Sunday at 5:00 PM" required />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal('request-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: SKILL VERIFICATION QUIZ -->
+  <div id="quiz-modal" class="modal hidden">
+    <div class="modal-content card modal-lg">
+      <h3 id="quiz-modal-title">Skill Verification Quiz</h3>
+      <p class="muted mb-10">Score at least 4/5 to earn the Verified Badge.</p>
+      <div id="quiz-questions"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal('quiz-modal')">Cancel</button>
+        <button type="button" id="submit-quiz-btn" class="btn btn-primary">Submit Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PERMANENT 5-STAR REVIEW -->
+  <div id="review-modal" class="modal hidden">
+    <div class="modal-content card">
+      <h3 id="review-modal-title">Rate &amp; Review Mentor</h3>
+      <p class="warning-text">⚠️ Reviews are permanent and cannot be edited or deleted.</p>
+      <form id="review-form" class="mt-10">
+        <label>Star Rating</label>
+        <select id="review-rating">
+          <option value="5">★★★★★ (5 - Excellent)</option>
+          <option value="4">★★★★☆ (4 - Very Good)</option>
+          <option value="3">★★★☆☆ (3 - Good)</option>
+          <option value="2">★★☆☆☆ (2 - Fair)</option>
+          <option value="1">★☆☆☆☆ (1 - Poor)</option>
+        </select>
+        <label>Written Feedback</label>
+        <textarea id="review-comment" rows="3" placeholder="Share your learning experience..." required></textarea>
+        <button type="submit" class="btn btn-primary full-width">Submit Permanent Review</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
